@@ -1,0 +1,33 @@
+Muse Glimmer 1.5 30B Trellis Metal
+Text-only research preview by RishTheFish
+
+The files in weights/ are modified derivatives of the model below.
+All are re-packed for an independent Apple Metal decoder. The original
+vision encoder and separate speculative draft model are omitted.
+
+Base model by Meta Superintelligence Labs
+https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B/tree/4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa
+
+Quantized source by Ora Computing
+Copyright 2026 Ora Computing
+https://huggingface.co/oracomputing/Muse-Glimmer-1.5-30B-Ora-1.9bpw-OR/tree/8131e6afa60f6443c59df9e5362cd31376ba7498
+The original Ora notice is in NOTICE-Ora. Attention projections, the
+vocabulary head, the embedding table, and the normalization parameters
+come from that quantization. Each layer's route in trellis.json identifies
+the gate, up and down projections in that order. O retains the Ora codes.
+T replaces the projection with a separately fitted grouped trellis
+quantization derived from the original BF16 model. Changes include
+different precision allocations, remapping channels and packing pairs
+for Metal. The decoder stores normalization factors in FP32 and omits
+unused scale placeholders. No Ora inference software is included.
+
+The bundled vocabulary-only GGUF metadata in vocab.gguf.zlib is a
+modified extraction from the Mixed release with all model tensors removed.
+https://huggingface.co/RishTheFish/Muse-Glimmer-1.5-30B-Mixed-GGUF
+The source of that GGUF header is ISTA-DASLab's GSQ-RCO IQ2_XS file.
+https://huggingface.co/ISTA-DASLab/Muse-Glimmer-1.5-30B-GSQ-RCO-GGUF/tree/910b6e20c9764098ef08b708df2e2be98a3c8394
+
+See LICENSE for Apache License, Version 2.0 and USAGE_POLICY.md for
+Meta's supplied usage policy. Third-party tools installed separately
+keep their licenses. This is an independent project. No endorsement
+by Meta, Ora Computing, ISTA-DASLab, or Apple is implied.

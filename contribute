@@ -1,0 +1,7 @@
+#!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
+set -eu
+root=$(CDPATH='' cd -P -- "$(dirname -- "$0")" && pwd)
+py="$root/.venv/bin/python"
+if [ ! -x "$py" ]; then py=python3.12; fi
+exec "$py" -IB "$root/report.py" "$@"

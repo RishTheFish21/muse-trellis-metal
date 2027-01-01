@@ -1,0 +1,57 @@
+#!/bin/sh
+# SPDX-License-Identifier: Apache-2.0
+set -eu
+root=$(CDPATH='' cd -P -- "$(dirname -- "$0")" && pwd)
+py="$root/.venv/bin/python"
+case "${1:-help}" in
+    help|-h|--help)
+        cat <<'HELP'
+Muse Glimmer 1.5 30B  /  Trellis Metal
+  ./muse setup                Install the Python environment and check Metal
+  ./muse doctor               Test the toolchain and tokenizer without weights
+  ./muse download [FOLDER]    Fetch weights from Hugging Face and verify them
+  ./muse use FOLDER           Verify and use an existing local model folder
+  ./muse verify               Check all hashes and tensor headers offline
+  ./muse demo                 Try a fixed arithmetic question
+  ./muse chat [OPTIONS]       Keep the model loaded for independent questions
+  ./muse run [OPTIONS]        Read one question from stdin or --prompt
+  ./muse run --help           List generation options
+HELP
+        exit 0 ;;
+    setup)
+        if [ "$#" -ne 1 ]; then echo 'Usage: ./muse setup' >&2; exit 2; fi
+        if [ "$(uname -sm)" != 'Darwin arm64' ]; then
+            echo 'Use a native Apple silicon terminal.' >&2; exit 1
+        fi
+        if ! xcode-select -p >/dev/null 2>&1; then
+            echo 'Install Apple Command Line Tools with xcode-select --install.' >&2; exit 1
+        fi
+        if ! command -v python3.12 >/dev/null || [ ! -f /opt/homebrew/opt/llama.cpp/include/llama.h ] ||
+           [ ! -f /opt/homebrew/opt/ggml/lib/libggml-base.dylib ]; then
+            echo 'Run brew install python@3.12 llama.cpp ggml first.' >&2; exit 1
+        fi
+        if [ ! -x "$py" ]; then python3.12 -I -m venv "$root/.venv"; fi
+        "$py" -I -m pip --disable-pip-version-check install -r "$root/requirements.txt" 'huggingface_hub>=1.0,<3'
+        set -- doctor ;;
+esac
+if [ ! -x "$py" ]; then echo 'Run ./muse setup first.' >&2; exit 1; fi
+mode=$1
+shift
+case "$mode" in
+    download|use) exec "$py" -IB "$root/weights.py" "$mode" "$@" ;;
+    doctor|verify|demo)
+        if [ "$#" -ne 0 ]; then echo "Usage: ./muse $mode" >&2; exit 2; fi
+        set -- "--$mode" ;;
+    chat) set -- --interactive --stream "$@" ;;
+    run) ;;
+    *) echo 'Unknown command. Run ./muse --help.' >&2; exit 2 ;;
+esac
+case "$mode" in
+    doctor) ;;
+    *)
+        if [ ! -d "$root/weights" ] && [ "${1:-}" != '--help' ] && [ "${1:-}" != '-h' ]; then
+            echo 'Weights unavailable. Reconnect the drive, run ./muse use FOLDER, or run ./muse download.' >&2
+            exit 1
+        fi ;;
+esac
+exec "$py" -IB "$root/runner.py" "$@"

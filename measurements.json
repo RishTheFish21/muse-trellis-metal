@@ -1,0 +1,174 @@
+{
+  "manifest_sha256": "c0d6fbea9c65f4775a61cf6e8099e1bd0df653fc4b731edc199085af49a51adb",
+  "packed_weight_bytes": 6602455696,
+  "text_only": true,
+  "fitted_projections": {
+    "gate": 19,
+    "up": 26,
+    "down": 25
+  },
+  "quality": {
+    "scope": "Repeated development measurements, no independent confirmation.",
+    "wikitext_articles": 96,
+    "wikitext_positions": 9216,
+    "commonsenseqa_questions": 320,
+    "paired_bootstrap_draws": 20000,
+    "summary": {
+      "Meta BF16 text": {
+        "perplexity": 14.582882435,
+        "correct": 254,
+        "accuracy": 0.79375,
+        "answer_log_loss": 0.583704894
+      },
+      "ModelLab Mixed GGUF": {
+        "perplexity": 15.618103815,
+        "correct": 248,
+        "accuracy": 0.775,
+        "answer_log_loss": 0.64569303
+      },
+      "Ora 1.9 bpw": {
+        "perplexity": 18.666208721,
+        "correct": 249,
+        "accuracy": 0.778125,
+        "answer_log_loss": 0.672530694
+      },
+      "Trellis Metal": {
+        "perplexity": 18.955971233,
+        "correct": 250,
+        "accuracy": 0.78125,
+        "answer_log_loss": 0.649798124
+      }
+    },
+    "trellis_minus_ora_interval95": {
+      "accuracy_change_pp": [
+        -2.8125,
+        3.4375
+      ],
+      "excess_perplexity_percent": [
+        0.143750711,
+        2.992216385
+      ]
+    },
+    "trellis_corrected_ora": 13,
+    "trellis_lost_ora": 12
+  },
+  "hardware": {
+    "chip": "Apple M5",
+    "macos": "27.0",
+    "ram_mib": 24576
+  },
+  "kernel_parity": {
+    "fixed_next_token_positions": 256,
+    "same_argmax": 256,
+    "mean_kl_nats": 1.87e-07,
+    "max_kl_nats": 1.472e-06
+  },
+  "standalone": {
+    "context_slots": 1024,
+    "metal_bytes": 6400292608,
+    "max_footprint_mib": 7189,
+    "swap_growth_mib": 0,
+    "reload_seconds": 9.150305583,
+    "prefix_tokens": 31,
+    "decode_steps_per_prompt": 32,
+    "decode_seconds": [
+      10.842619333,
+      11.151565167,
+      11.487014,
+      10.381460625
+    ],
+    "median_tokens_s": 2.910434362,
+    "throughput_tokens_s": 2.91819973,
+    "matched_lab_continuations": 4,
+    "cache_example": {
+      "prompt_tokens": 164,
+      "cached_tokens": 144,
+      "cached_first_model_token_ms": 516.8,
+      "fresh_first_model_token_ms": 5437.1,
+      "identical_tokens": 31
+    }
+  },
+  "paired_speed": {
+    "scope": "Both checkpoints in the same local Metal decoder on one Mac. Short fixed greedy runs.",
+    "context_slots": 256,
+    "order": [
+      "Ora 1.9 bpw",
+      "Trellis Metal",
+      "Trellis Metal",
+      "Ora 1.9 bpw"
+    ],
+    "prefix_tokens": 31,
+    "decode_steps_per_prompt": 32,
+    "model_summaries": {
+      "Ora 1.9 bpw": {
+        "device_bytes": 6318241536,
+        "median": 2.398411311,
+        "milliseconds_first": 1055.405312043,
+        "peak_footprint_mib": 6727,
+        "peak_new_swap_mib": 0,
+        "peak_rss_mib": 5437,
+        "rate_by_visit": [
+          2.304823799,
+          2.42981932
+        ],
+        "seconds_load": [
+          9.499092458,
+          9.05473175
+        ],
+        "steps": 256,
+        "throughput": 2.365671606,
+        "decode_seconds_per_prompt": [
+          13.729969542,
+          14.12358575,
+          13.424990334,
+          14.257153042,
+          13.247756334,
+          13.260355833,
+          13.183876708,
+          12.986825125
+        ]
+      },
+      "Trellis Metal": {
+        "device_bytes": 6318110464,
+        "median": 2.795161557,
+        "milliseconds_first": 918.826395471,
+        "peak_footprint_mib": 7069,
+        "peak_new_swap_mib": 0,
+        "peak_rss_mib": 5848,
+        "rate_by_visit": [
+          2.570562239,
+          2.891860002
+        ],
+        "seconds_load": [
+          20.184953917,
+          19.663269542
+        ],
+        "steps": 256,
+        "throughput": 2.72176181,
+        "decode_seconds_per_prompt": [
+          12.0528585,
+          12.638930333,
+          13.84547975,
+          11.257285333,
+          11.646021375,
+          10.950441458,
+          11.022312708,
+          10.643394792
+        ]
+      }
+    },
+    "speed_ratio": 1.150523937,
+    "pairs": [
+      1.11529664,
+      1.190154337
+    ],
+    "prompt_ratios": [
+      1.138354472,
+      1.160859298,
+      1.070013234,
+      1.243978635
+    ],
+    "passed_prespecified_speed_test": true,
+    "uninterrupted": true
+  }
+}

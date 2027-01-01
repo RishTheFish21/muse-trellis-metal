@@ -1,0 +1,21 @@
+{
+  "model_type": "muse_trellis_metal",
+  "source_model": "meta-models/Muse-Glimmer-1.5-30B",
+  "text_only": true,
+  "num_hidden_layers": 52,
+  "hidden_size": 6656,
+  "intermediate_size": 19968,
+  "vocab_size": 202048,
+  "layout": "muse-metal-trellis-v1",
+  "manifest": "trellis.json",
+  "tokenizer": "vocab.gguf.zlib",
+  "runtime": {
+    "backend": "Metal",
+    "prefill_width": 16,
+    "allowed_contexts": [512, 1024, 2048, 4096, 8192],
+    "default_context": 1024,
+    "default_max_tokens": 256,
+    "reasoning_effort": "low",
+    "sampling": "greedy"
+  }
+}

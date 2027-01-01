@@ -1,0 +1,33 @@
+Muse-Glimmer-1.5-30B-Ora-1.9bpw-OR
+Copyright 2026 Ora Computing
+
+This repository contains a quantized version of Muse-Glimmer-1.5-30B, licensed under
+the Apache License, Version 2.0 (see LICENSE).
+
+Base model
+  meta-models/Muse-Glimmer-1.5-30B (https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B),
+  revision 4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa, by Meta Superintelligence Labs.
+  Licensed under the Apache License, Version 2.0.
+  - chat_template.jinja, generation_config.json, tokenizer.json and tokenizer_config.json:
+    copied unchanged from the base model.
+  - This repository holds no vision encoder weights.
+
+Third-party formats
+  - EXL3 trellis codes: the weight format of ExLlamaV3 (https://github.com/turboderp-org/exllamav3),
+    which builds on QTIP (https://arxiv.org/abs/2406.11235).
+  - IQ2_XXS: a block format of GGML / llama.cpp (https://github.com/ggml-org/llama.cpp).
+
+Changes by Ora Computing
+  - All 416 decoder linear projections quantized by Ora Computing from the base model as
+    mixed-rate EXL3 trellis codes (codebook mul1, rates K1.5 to K4) with 128-block
+    Hadamard rotations.
+  - Token embedding (model.language_model.embed_tokens) quantized as Hadamard-128 rotated
+    IQ2_XXS blocks (HAD128_IQ2_XXS).
+  - Output head (lm_head) quantized as an EXL3 K2 trellis code (padded from 202,048 to
+    202,112 rows along the vocabulary axis).
+  - Normalization weights kept in BF16 (209 tensors, 2.78 MB).
+  - config.json: the base model's configuration with Ora Computing's quantization_config.
+  - exllamav3/: the same decoder projections, output head and normalization weights in the
+    native EXL3 tensor layout of ExLlamaV3. The token embedding is quantized from the base
+    model with ExLlamaV3's quantizer (EXL3, 4 bits per weight). processor_config.json is
+    copied unchanged from the base model.

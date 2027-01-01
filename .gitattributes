@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.metal linguist-generated=true
+*.zlib binary
+*.png binary
